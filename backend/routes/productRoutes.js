@@ -1,0 +1,14 @@
+const router = require('express').Router();
+const { getProducts, getProduct, getDeals, getFeatured, getCategories, getRecommendations, getTrending, createProduct, updateProduct, deleteProduct } = require('../controllers/productController');
+const { protect, seller } = require('../middleware/auth');
+router.get('/', getProducts);
+router.get('/deals', getDeals);
+router.get('/featured', getFeatured);
+router.get('/categories', getCategories);
+router.get('/trending', getTrending);
+router.get('/:id', getProduct);
+router.get('/:id/recommendations', getRecommendations);
+router.post('/', protect, seller, createProduct);
+router.put('/:id', protect, seller, updateProduct);
+router.delete('/:id', protect, seller, deleteProduct);
+module.exports = router;
